@@ -1,0 +1,551 @@
+# Product Catalog Management System (Industry-Level MERN Backend)
+
+You are an expert Full Stack Software Engineer.
+
+Build a production-ready **Product Catalog Management REST API** using **Node.js, Express.js, MongoDB Atlas, and Mongoose**.
+
+The project should be structured like a real-world backend that follows best practices and clean architecture.
+
+---
+
+# Tech Stack
+
+Backend:
+
+* Node.js
+* Express.js
+
+Database:
+
+* MongoDB Atlas
+* Mongoose
+
+Authentication:
+
+* JWT Authentication
+
+Security:
+
+* bcrypt
+* Helmet
+* CORS
+* Express Rate Limit
+* Express Validator
+* Mongo Sanitizer
+* Environment Variables (.env)
+
+Development:
+
+* Nodemon
+
+Testing:
+
+* Postman Collection
+
+Documentation:
+
+* Swagger UI
+
+---
+
+# Folder Structure
+
+```
+Product-Catalog/
+
+src/
+
+config/
+db.js
+
+controllers/
+authController.js
+productController.js
+
+middleware/
+authMiddleware.js
+errorMiddleware.js
+validateMiddleware.js
+
+models/
+User.js
+Product.js
+
+routes/
+authRoutes.js
+productRoutes.js
+
+services/
+
+utils/
+
+validators/
+
+swagger/
+
+app.js
+server.js
+
+.env.example
+
+README.md
+
+package.json
+```
+
+---
+
+# User Authentication
+
+Implement complete JWT authentication.
+
+Routes
+
+POST /api/auth/register
+
+Register new user
+
+Fields
+
+* name
+* email
+* password
+
+Password must be hashed.
+
+---
+
+POST /api/auth/login
+
+Return
+
+* JWT Token
+
+---
+
+Protected Routes
+
+Only authenticated users can
+
+* Add product
+* Update product
+* Delete product
+
+Viewing products should remain public.
+
+---
+
+# Product Schema
+
+Each product contains
+
+* Product Name
+* Description
+* Category
+* Brand
+* Price
+* Stock Quantity
+* Rating
+* SKU
+* Image URL
+* Availability
+* Created At
+* Updated At
+
+Use timestamps.
+
+---
+
+# CRUD APIs
+
+Create Product
+
+POST /api/products
+
+---
+
+Get All Products
+
+GET /api/products
+
+Support
+
+Pagination
+
+Example
+
+?page=1&limit=10
+
+Return
+
+* totalProducts
+* totalPages
+* currentPage
+* products
+
+---
+
+Get Product by ID
+
+GET /api/products/:id
+
+---
+
+Update Product
+
+PUT /api/products/:id
+
+---
+
+Delete Product
+
+DELETE /api/products/:id
+
+---
+
+# Search Functionality
+
+Implement flexible searching.
+
+Examples
+
+Search by Name
+
+```
+/api/products?search=iphone
+```
+
+Search by Category
+
+```
+/api/products?category=Electronics
+```
+
+Case insensitive search.
+
+Use MongoDB regex.
+
+---
+
+# Filters
+
+Support
+
+Minimum Price
+
+```
+?minPrice=500
+```
+
+Maximum Price
+
+```
+?maxPrice=5000
+```
+
+Brand
+
+```
+?brand=Samsung
+```
+
+Availability
+
+```
+?available=true
+```
+
+Rating
+
+```
+?rating=4
+```
+
+Combine all filters together.
+
+---
+
+# Sorting
+
+Support
+
+```
+sort=price
+sort=-price
+sort=rating
+sort=-rating
+sort=createdAt
+sort=-createdAt
+```
+
+---
+
+# MongoDB Aggregation
+
+Create advanced aggregation APIs.
+
+GET
+
+```
+/api/products/stats
+```
+
+Return
+
+* Total Products
+* Average Price
+* Highest Price
+* Lowest Price
+* Average Rating
+* Total Stock
+
+Use MongoDB Aggregation Pipeline.
+
+---
+
+GET
+
+```
+/api/products/category-summary
+```
+
+Return
+
+Each category
+
+* Number of Products
+* Average Price
+* Total Stock
+
+Use $group
+
+---
+
+GET
+
+```
+/api/products/top-rated
+```
+
+Return Top 5 highest rated products.
+
+Use Aggregation.
+
+---
+
+# Validation
+
+Validate every request.
+
+Examples
+
+Product Name
+
+Minimum 3 characters
+
+Maximum 100
+
+Price
+
+Must be positive
+
+Stock
+
+Cannot be negative
+
+Rating
+
+0–5
+
+SKU
+
+Unique
+
+Image URL
+
+Valid URL
+
+Email
+
+Valid email
+
+Password
+
+Minimum 8 characters
+
+---
+
+# Error Handling
+
+Create centralized error middleware.
+
+Handle
+
+400
+
+401
+
+403
+
+404
+
+409
+
+422
+
+500
+
+Return consistent JSON responses.
+
+---
+
+# Security
+
+Implement
+
+Helmet
+
+Rate Limiter
+
+CORS
+
+JWT Authentication
+
+Password Hashing
+
+Environment Variables
+
+No hardcoded secrets
+
+Prevent NoSQL Injection
+
+Prevent XSS
+
+---
+
+# Database Seed
+
+Create
+
+seed.js
+
+Insert at least
+
+40 realistic products
+
+Categories
+
+* Electronics
+* Fashion
+* Home
+* Grocery
+* Sports
+* Books
+* Beauty
+
+Brands
+
+Realistic brands.
+
+---
+
+# API Documentation
+
+Integrate Swagger.
+
+Documentation available at
+
+```
+/api-docs
+```
+
+Include request examples
+
+Response examples
+
+Authentication
+
+Schemas
+
+---
+
+# README
+
+Generate complete README containing
+
+* Features
+* Tech Stack
+* Folder Structure
+* Installation
+* Environment Variables
+* API Endpoints
+* Screenshots placeholders
+* Swagger Usage
+* Authentication
+* Deployment Steps
+
+---
+
+# Extra Features
+
+Add
+
+Request logging using Morgan
+
+Global error handler
+
+404 middleware
+
+Config-based architecture
+
+Reusable response helper
+
+Reusable async error wrapper
+
+MVC Architecture
+
+Repository-style service layer
+
+Pagination helper
+
+Search helper
+
+Aggregation helper
+
+---
+
+# Deliverables
+
+Generate
+
+1. Complete project structure
+
+2. All source code
+
+3. package.json
+
+4. .env.example
+
+5. MongoDB Models
+
+6. Controllers
+
+7. Routes
+
+8. Middleware
+
+9. Validation
+
+10. Aggregation Pipelines
+
+11. Swagger Documentation
+
+12. Seed Script
+
+13. README
+
+14. Postman Collection
+
+15. Clean comments explaining important logic
+
+The application should be production-ready, follow REST API best practices, and be easy to deploy on Render or Railway with MongoDB Atlas.
